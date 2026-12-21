@@ -396,6 +396,10 @@ impl KernelBuilder {
         let mut all_args = self.extra_args.clone();
         all_args.extend(dep_args.clone());
         all_args.extend(crt_args.cache_args());
+        if conforming_preprocessor {
+            all_args.push("-Xcompiler".to_string());
+            all_args.push("/Zc:preprocessor".to_string());
+        }
         if let Some(cudart) = &self.cudart {
             all_args.push(cudart.clone());
         }
@@ -615,6 +619,10 @@ impl KernelBuilder {
 
         let mut all_args = self.extra_args.clone();
         all_args.extend(dep_args.clone());
+        if conforming_preprocessor {
+            all_args.push("-Xcompiler".to_string());
+            all_args.push("/Zc:preprocessor".to_string());
+        }
         let args_hash = hash_args(&all_args);
 
         let mut compile_jobs = Vec::new();
